@@ -1,0 +1,1127 @@
+/* ----------------------------- */
+/*  RÈGLES GLOBALES / BASE      */
+/* ----------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Variables de couleurs et style global */
+:root {
+  --bg-1: #030812;
+  --bg-2: #07111d;
+  --panel: rgba(8, 23, 37, 0.72);
+  --panel-strong: rgba(7, 20, 34, 0.9);
+
+  --line: rgba(99, 236, 255, 0.22);
+  --line-strong: rgba(99, 236, 255, 0.7);
+
+  --accent: #63ecff;
+  --accent-2: #7a5cff;
+  --accent-3: #ff4fd8;
+
+  --text: #d5fcff;
+  --muted: #90ddeb;
+  --shadow: 0 0 24px rgba(99, 236, 255, 0.15);
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg-1);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Fond général du site */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(122, 92, 255, 0.16), transparent 24%),
+    radial-gradient(circle at 82% 18%, rgba(255, 79, 216, 0.12), transparent 22%),
+    radial-gradient(circle at 50% 0%, rgba(99, 236, 255, 0.12), transparent 24%),
+    radial-gradient(circle at 50% 78%, rgba(0, 255, 170, 0.06), transparent 26%),
+    linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 100%);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ----------------------------- */
+/*  BOOT SCREEN                  */
+/* ----------------------------- */
+
+/* Conteneur global du boot */
+.boot-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(99, 236, 255, 0.08), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 20%);
+  overflow: hidden;
+}
+
+/* Zone de décor du boot */
+.boot-hud-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Ligne de scan lumineuse */
+.boot-scan-line {
+  position: absolute;
+  top: 22%;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(99, 236, 255, 0.9),
+    rgba(122, 92, 255, 0.8),
+    rgba(255, 79, 216, 0.8),
+    transparent
+  );
+  box-shadow:
+    0 0 12px rgba(99, 236, 255, 0.35),
+    0 0 18px rgba(122, 92, 255, 0.18),
+    0 0 24px rgba(255, 79, 216, 0.12);
+}
+
+/* Capteurs lumineux */
+.boot-sensor {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent), var(--accent-2));
+  box-shadow:
+    0 0 10px rgba(99, 236, 255, 0.8),
+    0 0 18px rgba(122, 92, 255, 0.45),
+    0 0 28px rgba(255, 79, 216, 0.22);
+  opacity: 0.8;
+}
+
+.boot-sensor-1 {
+  top: 20%;
+  left: 18%;
+}
+
+.boot-sensor-2 {
+  top: 18%;
+  right: 18%;
+}
+
+.boot-sensor-3 {
+  bottom: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Lignes lumineuses latérales */
+.boot-hud-left,
+.boot-hud-right {
+  position: absolute;
+  bottom: 90px;
+  width: 34vw;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(99, 236, 255, 0.95),
+    rgba(122, 92, 255, 0.65),
+    transparent
+  );
+  box-shadow:
+    0 0 14px rgba(99, 236, 255, 0.45),
+    0 0 20px rgba(122, 92, 255, 0.14);
+  opacity: 0.7;
+}
+
+.boot-hud-left {
+  left: 8%;
+  transform: rotate(-10deg);
+}
+
+.boot-hud-right {
+  right: 8%;
+  transform: rotate(10deg);
+}
+
+/* Câbles lumineux animés du boot */
+.boot-cable {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(99,236,255,0.04),
+    rgba(122,92,255,0.16),
+    rgba(255,79,216,0.16),
+    rgba(99,236,255,0.04)
+  );
+}
+
+.boot-cable-flow {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #63ecff,
+    #7a5cff,
+    #ff4fd8,
+    transparent
+  );
+  box-shadow:
+    0 0 10px #63ecff,
+    0 0 20px #7a5cff,
+    0 0 30px #ff4fd8;
+  animation: bootFlow 2.4s linear infinite;
+}
+
+/* Position des 4 câbles */
+.boot-cable-1 {
+  top: 28%;
+  left: 8%;
+  width: 28%;
+  transform: rotate(18deg);
+}
+
+.boot-cable-2 {
+  top: 34%;
+  right: 8%;
+  width: 28%;
+  transform: rotate(-18deg);
+}
+
+.boot-cable-3 {
+  bottom: 24%;
+  left: 14%;
+  width: 24%;
+  transform: rotate(-22deg);
+}
+
+.boot-cable-4 {
+  bottom: 24%;
+  right: 14%;
+  width: 24%;
+  transform: rotate(22deg);
+}
+
+/* Décalage d'animation pour que tout ne parte pas en même temps */
+.boot-cable-2 .boot-cable-flow {
+  animation-delay: 0.5s;
+}
+
+.boot-cable-3 .boot-cable-flow {
+  animation-delay: 1s;
+}
+
+.boot-cable-4 .boot-cable-flow {
+  animation-delay: 1.5s;
+}
+
+/* Petits nœuds des câbles */
+.boot-cable-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #63ecff, #7a5cff);
+  box-shadow:
+    0 0 10px rgba(99, 236, 255, 0.8),
+    0 0 18px rgba(122, 92, 255, 0.4),
+    0 0 26px rgba(255, 79, 216, 0.18);
+}
+
+.boot-node-1 {
+  top: 30%;
+  left: 33%;
+}
+
+.boot-node-2 {
+  top: 32%;
+  right: 33%;
+}
+
+.boot-node-3 {
+  bottom: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Animation des câbles du boot */
+@keyframes bootFlow {
+  0% { left: -30%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+
+/* Arc du volant */
+.boot-wheel-arc {
+  position: absolute;
+  left: 50%;
+  bottom: -210px;
+  transform: translateX(-50%);
+  width: 720px;
+  height: 420px;
+  border: 2px solid rgba(99, 236, 255, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 30px rgba(99, 236, 255, 0.1),
+    0 0 46px rgba(122, 92, 255, 0.08),
+    inset 0 0 20px rgba(99, 236, 255, 0.05);
+}
+
+/* Centre du volant */
+.boot-wheel-center {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(99, 236, 255, 0.16),
+      rgba(122, 92, 255, 0.12),
+      rgba(5, 16, 28, 0.88)
+    );
+  border: 1px solid rgba(99, 236, 255, 0.16);
+  box-shadow:
+    0 0 24px rgba(99, 236, 255, 0.12),
+    0 0 40px rgba(122, 92, 255, 0.08),
+    inset 0 0 24px rgba(99, 236, 255, 0.04);
+}
+
+/* Boîte du texte du boot */
+.boot-panel {
+  position: relative;
+  z-index: 2;
+  width: min(900px, 92vw);
+  padding: 32px;
+  border-radius: 26px;
+  border: 1px solid rgba(99, 236, 255, 0.24);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(4, 16, 28, 0.82),
+      rgba(11, 18, 38, 0.72)
+    );
+  box-shadow:
+    inset 0 0 30px rgba(99, 236, 255, 0.04),
+    0 0 30px rgba(99, 236, 255, 0.08),
+    0 0 50px rgba(122, 92, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+.boot-container pre {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.7;
+  font-family: "Courier New", monospace;
+}
+
+/* Clignotement de la dernière ligne */
+.blink {
+  animation: blinkEffect 0.6s infinite;
+}
+
+@keyframes blinkEffect {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.18;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ----------------------------- */
+/*  FOND ANIMÉ DU DASHBOARD      */
+/* ----------------------------- */
+
+.after-hud-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Câbles lumineux derrière le dashboard */
+.after-cable {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(99,236,255,0.05),
+    rgba(122,92,255,0.14),
+    rgba(255,79,216,0.14),
+    rgba(99,236,255,0.05)
+  );
+}
+
+.after-cable-flow {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #63ecff,
+    #7a5cff,
+    #ff4fd8,
+    transparent
+  );
+  box-shadow:
+    0 0 10px #63ecff,
+    0 0 20px #7a5cff,
+    0 0 30px #ff4fd8;
+  animation: afterFlow 3s linear infinite;
+}
+
+.after-cable-1 {
+  top: 25%;
+  left: 0;
+  width: 25%;
+  transform: rotate(8deg);
+}
+
+.after-cable-2 {
+  top: 25%;
+  right: 0;
+  width: 25%;
+  transform: rotate(-8deg);
+}
+
+.after-cable-3 {
+  bottom: 20%;
+  left: 5%;
+  width: 22%;
+  transform: rotate(-10deg);
+}
+
+.after-cable-4 {
+  bottom: 20%;
+  right: 5%;
+  width: 22%;
+  transform: rotate(10deg);
+}
+
+.after-cable-2 .after-cable-flow {
+  animation-delay: 0.6s;
+}
+
+.after-cable-3 .after-cable-flow {
+  animation-delay: 1.2s;
+}
+
+.after-cable-4 .after-cable-flow {
+  animation-delay: 1.8s;
+}
+
+/* Nœuds lumineux du dashboard */
+.after-node {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #63ecff, #7a5cff);
+  box-shadow:
+    0 0 8px #63ecff,
+    0 0 14px #7a5cff;
+  opacity: 0.7;
+}
+
+.node-1 { top: 25%; left: 24%; }
+.node-2 { top: 25%; right: 24%; }
+.node-3 { bottom: 20%; left: 50%; transform: translateX(-50%); }
+
+@keyframes afterFlow {
+  0% { left: -30%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+
+/* ----------------------------- */
+/*  DASHBOARD PRINCIPAL          */
+/* ----------------------------- */
+
+/* Structure générale du portfolio */
+.portfolio-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  padding: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.wow-shell {
+  align-items: stretch;
+}
+
+/* Sidebar gauche */
+.sidebar {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.wow-sidebar {
+  position: relative;
+  overflow: hidden;
+}
+
+.wow-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(101, 237, 255, 0.08);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.sidebar-title {
+  margin-bottom: 20px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+/* Radar décoratif */
+.sidebar-radar {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 6px auto 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(101, 237, 255, 0.06), transparent 62%);
+  overflow: hidden;
+}
+
+.radar-ring {
+  position: absolute;
+  border: 1px solid rgba(101, 237, 255, 0.18);
+  border-radius: 50%;
+  inset: 0;
+  margin: auto;
+}
+
+.r1 {
+  width: 180px;
+  height: 180px;
+}
+
+.r2 {
+  width: 120px;
+  height: 120px;
+  top: 30px;
+  left: 30px;
+}
+
+.r3 {
+  width: 60px;
+  height: 60px;
+  top: 60px;
+  left: 60px;
+}
+
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(101, 237, 255, 0.22) 50deg,
+    transparent 90deg
+  );
+  animation: radarSpin 4s linear infinite;
+}
+
+.radar-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #65edff;
+  box-shadow:
+    0 0 8px #65edff,
+    0 0 14px #7a5cff;
+}
+
+.d1 {
+  top: 28px;
+  left: 92px;
+}
+
+.d2 {
+  top: 108px;
+  left: 40px;
+}
+
+.d3 {
+  top: 74px;
+  left: 128px;
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Boutons du menu */
+.nav-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: rgba(101, 237, 255, 0.04);
+  border: 1px solid rgba(101, 237, 255, 0.16);
+  border-radius: 16px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 236, 255, 0.12),
+    rgba(122, 92, 255, 0.1),
+    rgba(255, 79, 216, 0.08)
+  );
+  border-color: var(--line-strong);
+  box-shadow:
+    0 0 14px rgba(101, 237, 255, 0.14),
+    0 0 20px rgba(122, 92, 255, 0.08);
+}
+
+/* Zone principale à droite */
+.main-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wow-main-panel {
+  position: relative;
+}
+
+/* Petite barre d’état en haut */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wow-top-bar {
+  margin-bottom: 4px;
+}
+
+.top-badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(101, 237, 255, 0.08),
+    rgba(122, 92, 255, 0.08)
+  );
+  border: 1px solid rgba(101, 237, 255, 0.16);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Panneaux principaux */
+/* HERO ACCUEIL PLEIN ÉCRAN */
+
+.hero-full {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* centre le contenu */
+.hero-full .hero-grid {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+}
+
+/* enlève l'orbe à droite sur l'accueil */
+.hero-full .hero-orb-panel {
+  display: none;
+}
+
+/* agrandit le nom */
+.hero-full .main-title {
+  font-size: clamp(48px, 6vw, 90px);
+  letter-spacing: 6px;
+}
+
+/* option : sous-titre plus discret */
+.hero-full .main-subtitle {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+/* Hero plus stylé */
+.wow-hero-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.wow-hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(122, 92, 255, 0.12), transparent 18%),
+    radial-gradient(circle at 15% 70%, rgba(255, 79, 216, 0.08), transparent 16%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 18px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Petit badge au-dessus du titre */
+.hero-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(101, 237, 255, 0.12),
+    rgba(122, 92, 255, 0.1),
+    rgba(255, 79, 216, 0.08)
+  );
+  border: 1px solid rgba(101, 237, 255, 0.18);
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+}
+
+/* Titre principal */
+.main-title {
+  margin: 0 0 10px;
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: 3px;
+  color: #d8fdff;
+  text-shadow:
+    0 0 10px rgba(101, 237, 255, 0.42),
+    0 0 24px rgba(101, 237, 255, 0.2);
+}
+
+.wow-title {
+  text-shadow:
+    0 0 12px rgba(101, 237, 255, 0.48),
+    0 0 22px rgba(122, 92, 255, 0.18),
+    0 0 34px rgba(255, 79, 216, 0.08);
+}
+
+.main-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* Orbe décoratif */
+.hero-orb-panel {
+  position: relative;
+  height: 180px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(101, 237, 255, 0.04),
+    rgba(122, 92, 255, 0.06)
+  );
+  border: 1px solid rgba(101, 237, 255, 0.14);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-orb {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(255, 79, 216, 0.18), transparent 58%),
+    radial-gradient(circle at center, rgba(101, 237, 255, 0.84), rgba(122, 92, 255, 0.18));
+  box-shadow:
+    0 0 24px rgba(101, 237, 255, 0.22),
+    0 0 38px rgba(122, 92, 255, 0.16);
+}
+
+.hero-orb-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-orb-lines span {
+  position: absolute;
+  width: 140px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(101, 237, 255, 0.7),
+    rgba(122, 92, 255, 0.5),
+    transparent
+  );
+}
+
+.hero-orb-lines span:nth-child(1) {
+  transform: rotate(0deg);
+}
+
+.hero-orb-lines span:nth-child(2) {
+  transform: rotate(60deg);
+}
+
+.hero-orb-lines span:nth-child(3) {
+  transform: rotate(120deg);
+}
+
+/* Zone de contenu détaillé */
+.wow-content-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.wow-content-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.01), transparent 14%),
+    radial-gradient(circle at 90% 10%, rgba(101, 237, 255, 0.05), transparent 16%);
+  pointer-events: none;
+}
+
+.screen-frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(101, 237, 255, 0.08);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.content-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Titres et texte du contenu */
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h3 {
+  margin-top: 26px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(101, 237, 255, 0.22);
+  padding-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 14px;
+}
+
+p {
+  color: #c0eef5;
+  line-height: 1.8;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+li {
+  position: relative;
+  padding-left: 18px;
+  margin: 8px 0;
+  color: #c0eef5;
+}
+
+li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Grille de cartes pour les compétences */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.info-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(101, 237, 255, 0.05),
+    rgba(122, 92, 255, 0.05)
+  );
+  border: 1px solid rgba(101, 237, 255, 0.14);
+  box-shadow:
+    0 0 12px rgba(101, 237, 255, 0.05),
+    0 0 18px rgba(122, 92, 255, 0.04);
+}
+
+.info-card:hover {
+  transform: translateY(-2px);
+  transition: 0.25s ease;
+  box-shadow:
+    0 0 18px rgba(101, 237, 255, 0.08),
+    0 0 22px rgba(122, 92, 255, 0.05);
+}
+
+/* Bloc de code SQL */
+.code-block {
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(3, 12, 22, 0.9);
+  color: #bafaff;
+  border: 1px solid rgba(101, 237, 255, 0.16);
+  overflow-x: auto;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ----------------------------- */
+/*  RESPONSIVE                   */
+/* ----------------------------- */
+
+@media (max-width: 900px) {
+  .portfolio-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-orb-panel {
+    height: 150px;
+  }
+
+  .sidebar-radar {
+    width: 150px;
+    height: 150px;
+  }
+
+  .r1 {
+    width: 150px;
+    height: 150px;
+  }
+
+  .r2 {
+    width: 100px;
+    height: 100px;
+    top: 25px;
+    left: 25px;
+  }
+
+  .r3 {
+    width: 50px;
+    height: 50px;
+    top: 50px;
+    left: 50px;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-shell {
+    padding: 14px;
+  }
+
+  .hero-panel,
+  .content-panel,
+  .sidebar {
+    padding: 20px;
+  }
+
+  .boot-panel {
+    padding: 22px 18px;
+  }
+
+  .boot-container pre {
+    font-size: 15px;
+  }
+
+  .boot-wheel-arc {
+    width: 520px;
+    height: 320px;
+    bottom: -170px;
+  }
+
+  .boot-wheel-center {
+    width: 100px;
+    height: 100px;
+    bottom: 24px;
+  }
+}
+/* ================= PARCOURS ================= */
+
+.parcours-block {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(101, 237, 255, 0.14);
+  background: rgba(101, 237, 255, 0.03);
+  position: relative;
+}
+
+/* Label (titre du bloc) */
+.parcours-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid rgba(101, 237, 255, 0.2);
+}
+
+/* SCOLAIRE = bleu */
+.parcours-block.scolaire {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 236, 255, 0.06),
+    rgba(122, 92, 255, 0.04)
+  );
+}
+
+.parcours-block.scolaire .parcours-label {
+  color: #63ecff;
+}
+
+/* PRO = rose/violet */
+.parcours-block.pro {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 79, 216, 0.06),
+    rgba(122, 92, 255, 0.05)
+  );
+}
+
+.parcours-block.pro .parcours-label {
+  color: #ff4fd8;
+}
+
+/* OBJECTIF = vert */
+.parcours-block.objectif {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 170, 0.05),
+    rgba(99, 236, 255, 0.04)
+  );
+}
+
+.parcours-block.objectif .parcours-label {
+  color: #00ffaa;
+}
+/* ================= STAGES (PARCOURS) ================= */
+
+/* TITRE STAGE */
+.stage-title {
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #7a5cff;
+}
+
+/* SÉPARATEUR ENTRE LES STAGES */
+.stage-separator {
+  margin: 18px 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(99, 236, 255, 0.6),
+    rgba(122, 92, 255, 0.6),
+    rgba(255, 79, 216, 0.6),
+    transparent
+  );
+  box-shadow:
+    0 0 10px rgba(99, 236, 255, 0.2),
+    0 0 14px rgba(122, 92, 255, 0.15);
+}
+
+/* OPTION : mettre en valeur le stage principal */
+.stage-title:last-of-type {
+  color: #ff4fd8;
+}
